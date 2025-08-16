@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>KBC Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle, #0a043c, #000);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .quiz-box {
+      background: #111;
+      padding: 25px;
+      border-radius: 15px;
+      width: 500px;
+      text-align: center;
+      box-shadow: 0 0 20px #ffbf00;
+    }
+    h1 {
+      color: #ffbf00;
+      margin-bottom: 20px;
+    }
+    #question {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .option {
+      background: #222;
+      border: 2px solid #555;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: #333;
+    }
+    .correct {
+      background: green !important;
+      color: #fff;
+    }
+    .wrong {
+      background: red !important;
+      color: #fff;
+    }
+    #next-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #ffbf00;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      display: none;
+    }
+    #score {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-box">
+    <h1>💰 KBC Quiz App</h1>
+    <div id="question">Question will appear here</div>
+    <div id="options"></div>
+    <button id="next-btn">Next Question</button>
+    <div id="score"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Who is known as the Father of the Nation in India?",
+        options: ["Mahatma Gandhi", "Bhagat Singh", "Subhash Chandra Bose", "Jawaharlal Nehru"],
+        answer: 0
+      },
+      {
+        q: "What is the capital of Madhya Pradesh?",
+        options: ["Bhopal", "Indore", "Gwalior", "Jabalpur"],
+        answer: 0
+      },
+      {
+        q: "Which is the largest planet in our solar system?",
+        options: ["Earth", "Mars", "Jupiter", "Saturn"],
+        answer: 2
+      },
+      {
+        q: "Who wrote the National Anthem of India?",
+        options: ["Rabindranath Tagore", "Bankim Chandra Chatterjee", "Sarojini Naidu", "Subhash Bose"],
+        answer: 0
+      },
+      {
+        q: "Which language is used to build web pages?",
+        options: ["Python", "HTML", "C++", "Java"],
+        answer: 1
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const scoreEl = document.getElementById("score");
+
+    function loadQuestion() {
+      let q = questions[currentQ];
+      questionEl.textContent = q.q;
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, index) => {
+        let btn = document.createElement("div");
+        btn.classList.add("option");
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(btn, index);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, index) {
+      let q = questions[currentQ];
+      let opts = document.querySelectorAll(".option");
+      opts.forEach(btn => btn.style.pointerEvents = "none"); // disable further clicks
+      if(index === q.answer){
+        selected.classList.add("correct");
+        score += 10;
+      } else {
+        selected.classList.add("wrong");
+        opts[q.answer].classList.add("correct");
+      }
+      nextBtn.style.display = "inline-block";
+    }
+
+    nextBtn.onclick = () => {
+      currentQ++;
+      if(currentQ < questions.length){
+        loadQuestion();
+        nextBtn.style.display = "none";
+      } else {
+        endQuiz();
+      }
+    };
+
+    function endQuiz(){
+      questionEl.textContent = "🎉 Quiz Over!";
+      optionsEl.innerHTML = "";
+      nextBtn.style.display = "none";
+      scoreEl.textContent = "Your Score: " + score + " / " + (questions.length*10);
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
